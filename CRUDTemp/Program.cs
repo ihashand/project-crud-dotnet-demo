@@ -1,7 +1,16 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using CRUDTemp.Data;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// nazwa taka stringa taka sama jak w przypadku Connection stringa 
+builder.Services.AddDbContext<MVCDemoDbContext>(options =>
+options.UseSqlServer(builder.Configuration.GetConnectionString("CRUDTemp")));
+
+
 
 var app = builder.Build();
 
