@@ -1,7 +1,6 @@
-﻿using System;
-namespace CRUDTemp.Models
+﻿namespace CRUDTemp.Models
 {
-	public class AddEmployeeViewModel
+    public class AddEmployeeViewModel
 	{
         public Guid Id { get; set; }
         public string Name { get; set; }
@@ -11,4 +10,3 @@ namespace CRUDTemp.Models
         public string Department { get; set; }
     }
 }
-

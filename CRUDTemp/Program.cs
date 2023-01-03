@@ -6,11 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// nazwa taka stringa taka sama jak w przypadku Connection stringa 
+// same name as in connectionstring
 builder.Services.AddDbContext<MVCDemoDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("CRUDTemp")));
-
-
 
 var app = builder.Build();
 
@@ -34,4 +32,3 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
-
