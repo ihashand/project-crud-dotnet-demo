@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CRUDTemp.Migrations
 {
-    [DbContext(typeof(MVCDemoDbContext))]
+    [DbContext(typeof(CrudDemoDbContext))]
     [Migration("20230103095137_Initial")]
     partial class Initial
     {

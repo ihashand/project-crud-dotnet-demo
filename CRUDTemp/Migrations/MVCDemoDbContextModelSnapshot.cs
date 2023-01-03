@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CRUDTemp.Migrations
 {
-    [DbContext(typeof(MVCDemoDbContext))]
+    [DbContext(typeof(CrudDemoDbContext))]
     partial class MVCDemoDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

@@ -8,17 +8,17 @@ namespace CRUDTemp.Controllers
 {
     public class EmployeesController : Controller
     {
-        private readonly MVCDemoDbContext mvcDemoDbContext;
+        private readonly CrudDemoDbContext _crudDemoDbContext;
 
-        public EmployeesController(MVCDemoDbContext mvcDemoDbContext)
+        public EmployeesController(CrudDemoDbContext crudDemoDbContext)
         {
-            this.mvcDemoDbContext = mvcDemoDbContext;
+            this._crudDemoDbContext = crudDemoDbContext;
         }
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-           var employees = await mvcDemoDbContext.Employees.ToListAsync();
+           var employees = await _crudDemoDbContext.Employees.ToListAsync();
             return View(employees);
         }
 
@@ -41,8 +41,8 @@ namespace CRUDTemp.Controllers
                 Date = addEmployeeRequest.Date,
             };
 
-            await mvcDemoDbContext.Employees.AddAsync(employee);
-            await mvcDemoDbContext.SaveChangesAsync();
+            await _crudDemoDbContext.Employees.AddAsync(employee);
+            await _crudDemoDbContext.SaveChangesAsync();
 
             return RedirectToAction("Add");
         }
@@ -50,7 +50,7 @@ namespace CRUDTemp.Controllers
         [HttpGet]
         public async Task<IActionResult> View(Guid id)
         {
-            var employee = await mvcDemoDbContext.Employees.FirstOrDefaultAsync(x => x.Id == id);
+            var employee = await _crudDemoDbContext.Employees.FirstOrDefaultAsync(x => x.Id == id);
 
             if (employee != null)
             {
@@ -73,7 +73,7 @@ namespace CRUDTemp.Controllers
         [HttpPost]
         public async Task<IActionResult> View(UpdateEmployeeViewModel model)
         {
-            var employee = await mvcDemoDbContext.Employees.FindAsync(model.Id);
+            var employee = await _crudDemoDbContext.Employees.FindAsync(model.Id);
             if (employee != null)
             {
 
@@ -83,7 +83,7 @@ namespace CRUDTemp.Controllers
                 employee.Date = model.Date;
                 employee.Department = model.Department;
 
-                await mvcDemoDbContext.SaveChangesAsync();
+                await _crudDemoDbContext.SaveChangesAsync();
 
                 return RedirectToAction("Index");
             }
@@ -94,11 +94,11 @@ namespace CRUDTemp.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(UpdateEmployeeViewModel model)
         {
-            var employee = await mvcDemoDbContext.Employees.FindAsync(model.Id);
+            var employee = await _crudDemoDbContext.Employees.FindAsync(model.Id);
             if (employee != null)
             {
-                mvcDemoDbContext.Remove(employee);
-                await mvcDemoDbContext.SaveChangesAsync();
+                _crudDemoDbContext.Remove(employee);
+                await _crudDemoDbContext.SaveChangesAsync();
                 return RedirectToAction("Index");
 
             }

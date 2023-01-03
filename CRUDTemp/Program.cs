@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // same name as in connectionstring
-builder.Services.AddDbContext<MVCDemoDbContext>(options =>
+builder.Services.AddDbContext<CrudDemoDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("CRUDTemp")));
 
 var app = builder.Build();

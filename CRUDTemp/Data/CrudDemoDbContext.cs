@@ -4,9 +4,9 @@ using CRUDTemp.Models.Domein;
 
 namespace CRUDTemp.Data
 {
-    public class MVCDemoDbContext : DbContext
+    public class CrudDemoDbContext : DbContext
     {
-        public MVCDemoDbContext(DbContextOptions options) : base(options)
+        public CrudDemoDbContext(DbContextOptions options) : base(options)
         {
         }
 
